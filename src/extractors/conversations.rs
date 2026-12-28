@@ -109,9 +109,7 @@ fn is_grok(html: &Html, url: Option<&str>) -> bool {
 }
 
 fn has_selector(html: &Html, sel: &str) -> bool {
-    scraper::Selector::parse(sel)
-        .ok()
-        .is_some_and(|s| html.select(&s).next().is_some())
+    scraper::Selector::parse(sel).is_ok_and(|s| html.select(&s).next().is_some())
 }
 
 // --- Message extraction per site ---

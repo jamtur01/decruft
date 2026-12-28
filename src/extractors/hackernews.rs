@@ -13,9 +13,7 @@ pub fn is_hackernews(html: &Html, url: Option<&str>) -> bool {
     if url.is_some_and(|u| u.contains("news.ycombinator.com")) {
         return true;
     }
-    Selector::parse(".fatitem")
-        .ok()
-        .is_some_and(|sel| html.select(&sel).next().is_some())
+    Selector::parse(".fatitem").is_ok_and(|sel| html.select(&sel).next().is_some())
 }
 
 /// Extract content from a Hacker News page.

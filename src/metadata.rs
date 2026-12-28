@@ -856,13 +856,7 @@ fn extract_site_name(
         })
         // Fallback: infer from <title> element's last segment after separator
         .or_else(|| site_name_from_title(html))
-        .and_then(|name| {
-            if name.split_whitespace().count() > 6 {
-                None
-            } else {
-                Some(name)
-            }
-        })
+        .filter(|name| name.split_whitespace().count() <= 6)
 }
 
 /// Extract site name from `<title>` element's last separator-delimited
@@ -1754,7 +1748,7 @@ mod new_fields_tests {
     fn keywords_empty_when_absent() {
         let doc = Html::parse_document("<html><body></body></html>");
         let m = extract_metadata(&doc, None, None);
-        assert!(m.keywords.is_empty());
+        assert_eq!(m.keywords, [] as [String; 0]);
     }
 
     #[test]

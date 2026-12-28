@@ -261,11 +261,7 @@ fn should_remove_as_line_number(html: &Html, node_id: NodeId) -> bool {
 
     // <td> cells used for line numbers in table-based highlighters
     let tag = el.name.local.as_ref();
-    if tag == "td" && classes.contains("hljs-ln-numbers") {
-        return true;
-    }
-
-    false
+    tag == "td" && classes.contains("hljs-ln-numbers")
 }
 
 /// Remove copy/clipboard buttons from code blocks.
