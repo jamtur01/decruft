@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1779673292092,
+  "lastUpdate": 1798468717859,
   "repoUrl": "https://github.com/jamtur01/decruft",
   "entries": {
     "decruft benchmarks": [
@@ -1679,6 +1679,66 @@ window.BENCHMARK_DATA = {
             "name": "large_page_no_scoring (1.1MB)",
             "value": 247203064,
             "range": "± 2978704",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "james@lovedthanlost.net",
+            "name": "James Turnbull",
+            "username": "jamtur01"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "bab10d5fc9754f1ff810ea4e0f8d3c77f8aee7ec",
+          "message": "Merge pull request #28 from jamtur01/fix/clippy-stable-lints\n\nFix Clippy diagnostics on current stable Rust",
+          "timestamp": "2026-12-28T09:35:28-05:00",
+          "tree_id": "cd0f171f1038c63ebe2cbcad9e3a4f680050c904",
+          "url": "https://github.com/jamtur01/decruft/commit/bab10d5fc9754f1ff810ea4e0f8d3c77f8aee7ec"
+        },
+        "date": 1798468716331,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "small_page (12KB blog)",
+            "value": 2050286,
+            "range": "± 13570",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "medium_page (317KB stephango)",
+            "value": 2866740,
+            "range": "± 21448",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "large_page (1.1MB wikipedia)",
+            "value": 309909825,
+            "range": "± 3347856",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "github_issue (267KB)",
+            "value": 3183691,
+            "range": "± 70835",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "markdown_output (12KB blog)",
+            "value": 2208203,
+            "range": "± 35789",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "large_page_no_scoring (1.1MB)",
+            "value": 195314412,
+            "range": "± 3066808",
             "unit": "ns/iter"
           }
         ]
