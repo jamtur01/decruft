@@ -54,10 +54,9 @@ fn has_github_meta(html: &Html) -> bool {
         "meta[name=\"octolytics-url\"]",
         "meta[name=\"github-keyboard-shortcuts\"]",
     ];
-    selectors.iter().any(|s| {
-        Selector::parse(s)
-            .is_ok_and(|sel| html.select(&sel).next().is_some())
-    })
+    selectors
+        .iter()
+        .any(|s| Selector::parse(s).is_ok_and(|sel| html.select(&sel).next().is_some()))
 }
 
 fn is_issue_url(url: &str) -> bool {
@@ -73,10 +72,9 @@ fn has_issue_markers(html: &Html) -> bool {
         "[data-testid=\"issue-metadata-sticky\"]",
         "[data-testid=\"issue-title\"]",
     ];
-    selectors.iter().any(|s| {
-        Selector::parse(s)
-            .is_ok_and(|sel| html.select(&sel).next().is_some())
-    })
+    selectors
+        .iter()
+        .any(|s| Selector::parse(s).is_ok_and(|sel| html.select(&sel).next().is_some()))
 }
 
 fn has_pr_markers(html: &Html) -> bool {
@@ -85,10 +83,9 @@ fn has_pr_markers(html: &Html) -> bool {
         ".discussion-timeline",
         ".gh-header-title",
     ];
-    selectors.iter().any(|s| {
-        Selector::parse(s)
-            .is_ok_and(|sel| html.select(&sel).next().is_some())
-    })
+    selectors
+        .iter()
+        .any(|s| Selector::parse(s).is_ok_and(|sel| html.select(&sel).next().is_some()))
 }
 
 fn extract_repo_info(url: Option<&str>) -> (String, String) {

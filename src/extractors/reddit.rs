@@ -36,13 +36,11 @@ pub fn extract_reddit(
 }
 
 fn has_shreddit_post(html: &Html) -> bool {
-    Selector::parse("shreddit-post")
-        .is_ok_and(|sel| html.select(&sel).next().is_some())
+    Selector::parse("shreddit-post").is_ok_and(|sel| html.select(&sel).next().is_some())
 }
 
 fn is_old_reddit(html: &Html) -> bool {
-    Selector::parse(".thing.link")
-        .is_ok_and(|sel| html.select(&sel).next().is_some())
+    Selector::parse(".thing.link").is_ok_and(|sel| html.select(&sel).next().is_some())
 }
 
 fn get_subreddit(url: Option<&str>) -> String {
