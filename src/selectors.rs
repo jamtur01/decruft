@@ -923,11 +923,7 @@ mod tests {
 
         let matched_tags: Vec<&str> = EXACT_SELECTORS
             .iter()
-            .filter(|s| {
-                Selector::parse(s)
-                    .ok()
-                    .is_some_and(|sel| doc.select(&sel).next().is_some())
-            })
+            .filter(|s| Selector::parse(s).is_ok_and(|sel| doc.select(&sel).next().is_some()))
             .copied()
             .collect();
 

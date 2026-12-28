@@ -1748,7 +1748,7 @@ mod new_fields_tests {
     fn keywords_empty_when_absent() {
         let doc = Html::parse_document("<html><body></body></html>");
         let m = extract_metadata(&doc, None, None);
-        assert!(m.keywords.is_empty());
+        assert_eq!(m.keywords, [] as [String; 0]);
     }
 
     #[test]

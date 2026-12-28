@@ -1642,7 +1642,7 @@ mod tests {
         assert!(has_canonical_item(&html, 1));
         // Backref should be stripped from content
         let li_ids = dom::select_ids(&html, "div#fn\\:1");
-        assert!(!li_ids.is_empty());
+        assert_ne!(li_ids, [] as [ego_tree::NodeId; 0]);
         let content = dom::inner_html(&html, li_ids[0]);
         assert!(
             !content.contains('\u{21A9}') || content.contains("footnote-backref"),

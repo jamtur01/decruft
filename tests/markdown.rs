@@ -174,7 +174,7 @@ fn separate_markdown_includes_both() {
     assert!(result.content.contains("<p>"), "content should be HTML");
     let md = result.content_markdown.expect("should have markdown");
     assert!(!md.contains("<p>"));
-    assert!(!md.is_empty());
+    assert_ne!(md, "");
 }
 
 #[test]

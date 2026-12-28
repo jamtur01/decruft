@@ -1028,7 +1028,7 @@ mod tests {
             assert!(r.title.is_some());
             // Issue #1 doesn't necessarily have labels, but the
             // content should be parseable and non-empty
-            assert!(!r.content.is_empty());
+            assert_ne!(r.content, "");
         }
         // Don't fail if network is unavailable
     }
@@ -1040,7 +1040,7 @@ mod tests {
         let result = try_api_fetch(Some(url), true);
         if let Some(r) = result {
             assert!(r.title.is_some());
-            assert!(!r.content.is_empty());
+            assert_ne!(r.content, "");
         }
         // Don't fail if network is unavailable
     }
