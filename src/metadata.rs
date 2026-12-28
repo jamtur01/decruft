@@ -856,13 +856,7 @@ fn extract_site_name(
         })
         // Fallback: infer from <title> element's last segment after separator
         .or_else(|| site_name_from_title(html))
-        .and_then(|name| {
-            if name.split_whitespace().count() > 6 {
-                None
-            } else {
-                Some(name)
-            }
-        })
+        .filter(|name| name.split_whitespace().count() <= 6)
 }
 
 /// Extract site name from `<title>` element's last separator-delimited

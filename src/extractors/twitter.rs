@@ -315,8 +315,7 @@ fn upgrade_image_src(src: &str) -> String {
 
 fn has_selector(html: &Html, sel: &str) -> bool {
     scraper::Selector::parse(sel)
-        .ok()
-        .is_some_and(|s| html.select(&s).next().is_some())
+        .is_ok_and(|s| html.select(&s).next().is_some())
 }
 
 fn html_attr_escape(s: &str) -> String {

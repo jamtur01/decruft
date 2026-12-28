@@ -41,10 +41,7 @@ fn find_metadata_sibling(html: &Html, h1_id: NodeId) -> Option<NodeId> {
             return Some(sibling_id);
         }
 
-        match next_element_sibling(html, sibling_id) {
-            Some(next) => sibling_id = next,
-            None => return None,
-        }
+        sibling_id = next_element_sibling(html, sibling_id)?;
     }
 
     None

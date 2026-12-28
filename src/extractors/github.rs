@@ -56,8 +56,7 @@ fn has_github_meta(html: &Html) -> bool {
     ];
     selectors.iter().any(|s| {
         Selector::parse(s)
-            .ok()
-            .is_some_and(|sel| html.select(&sel).next().is_some())
+            .is_ok_and(|sel| html.select(&sel).next().is_some())
     })
 }
 
@@ -76,8 +75,7 @@ fn has_issue_markers(html: &Html) -> bool {
     ];
     selectors.iter().any(|s| {
         Selector::parse(s)
-            .ok()
-            .is_some_and(|sel| html.select(&sel).next().is_some())
+            .is_ok_and(|sel| html.select(&sel).next().is_some())
     })
 }
 
@@ -89,8 +87,7 @@ fn has_pr_markers(html: &Html) -> bool {
     ];
     selectors.iter().any(|s| {
         Selector::parse(s)
-            .ok()
-            .is_some_and(|sel| html.select(&sel).next().is_some())
+            .is_ok_and(|sel| html.select(&sel).next().is_some())
     })
 }
 

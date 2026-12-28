@@ -14,8 +14,7 @@ pub fn is_hackernews(html: &Html, url: Option<&str>) -> bool {
         return true;
     }
     Selector::parse(".fatitem")
-        .ok()
-        .is_some_and(|sel| html.select(&sel).next().is_some())
+        .is_ok_and(|sel| html.select(&sel).next().is_some())
 }
 
 /// Extract content from a Hacker News page.
